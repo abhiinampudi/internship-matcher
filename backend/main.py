@@ -13,7 +13,7 @@ app = FastAPI(title="Internship Matcher")
 def health():
     try:
         with psycopg.connect(DATABASE_URL, connect_timeout=3) as conn:
-            # TODO: run the query "SELECT 1" using conn.execute(...)
+            conn.execute("SELECT 1")
             ...
     except psycopg.OperationalError:
         raise HTTPException(status_code=503, detail="Database unavailable")
